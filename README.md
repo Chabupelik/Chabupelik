@@ -31,24 +31,6 @@
 
 ### 🚀 Проекты
 
-### 🖥️ [Deskrift](https://github.com/Chabupelik/Deskrift)
-**Self-hosted веб-удаленный доступ к экрану Windows без установки клиентского софта (<50 мс при 60 FPS).**
-
-<p>
-  <img src="https://img.shields.io/badge/FastAPI-161b22?style=flat-square&logo=fastapi&logoColor=009688" />
-  <img src="https://img.shields.io/badge/Redis-161b22?style=flat-square&logo=redis&logoColor=DC382D" />
-  <img src="https://img.shields.io/badge/WebSockets-161b22?style=flat-square&logo=socketdotio&logoColor=white" />
-  <img src="https://img.shields.io/badge/Go-161b22?style=flat-square&logo=go&logoColor=00ADD8" />
-  <img src="https://img.shields.io/badge/Docker-161b22?style=flat-square&logo=docker&logoColor=2496ED" />
-  <img src="https://img.shields.io/badge/Vue_3-161b22?style=flat-square&logo=vuedotjs&logoColor=4FC08D" />
-</p>
-
-* **Видеопоток:** Аппаратный захват экрана из видеопамяти (DXGI/NVENC) и передача чанков H.264 по WebSocket с аппаратным декодированием в браузере через WebCodecs API.
-* **Бэкенд:** Координация сессий на FastAPI, маршрутизация потоков и низколатентная трансляция пользовательского ввода (мышь, клавиатура).
-* **Авторизация:** Беспарольный вход через Telegram-бота по одноразовым токенам с коротким TTL в Redis.
-
----
-
 ### 📚 [StudyManager](https://github.com/Chabupelik/StudyManager)
 **Платформа управления учебным процессом с Live-синхронизацией расписания, посещаемостью и ролевой моделью.**
 
