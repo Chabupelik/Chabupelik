@@ -122,3 +122,22 @@
 - **Кэш и конкурентность:** версионированный кэш в Redis (`VersionedCache` с атомарным `INCR` эпохи при мутациях) и многоуровневая синхронизация записи (`asyncio.Lock`, Redis Lua-мьютекс, `pg_advisory_xact_lock`, `SELECT ... FOR UPDATE`).
 - **Учёт и отчётность:** иерархия `отделения → специальности → группы → студенты`, ведение учебных планов, групповых ведомостей с учётом пересдач и выгрузка 5 видов отчётов в `.xlsx` (`openpyxl`).
 - **Безопасность:** сессии в Redis с `httpOnly` cookie, хэширование паролей `Argon2id`, проверка `Origin`/`Referer` для изменяющих запросов, ролевая модель (`admin`, `staff`, `viewer`) и журнал аудита.
+
+---
+
+### 🧠 [Kortex](https://github.com/Chabupelik/Kortex)
+**Личный ИИ-ассистент в Telegram с гибридной RAG-памятью, доменным роутингом тулов и голосовым вводом.**
+
+<p>
+  <img src="https://img.shields.io/badge/Python_3.12-161b22?style=flat-square&logo=python&logoColor=3776AB" />
+  <img src="https://img.shields.io/badge/Aiogram_3-161b22?style=flat-square&logo=telegram&logoColor=26A5E4" />
+  <img src="https://img.shields.io/badge/PostgreSQL-161b22?style=flat-square&logo=postgresql&logoColor=4169E1" />
+  <img src="https://img.shields.io/badge/pgvector-161b22?style=flat-square" />
+  <img src="https://img.shields.io/badge/FastEmbed_(ONNX)-161b22?style=flat-square&logo=onnx&logoColor=005CED" />
+  <img src="https://img.shields.io/badge/Docker-161b22?style=flat-square&logo=docker&logoColor=2496ED" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-161b22?style=flat-square&logo=githubactions&logoColor=2088FF" />
+</p>
+
+- **Гибридный RAG и память:** локальные ONNX-эмбеддинги (`FastEmbed`, `multilingual-e5-small`, `384` dim) и индекс `HNSW` в `PostgreSQL pgvector`, комбинированное ранжирование (`cosine + ts_rank(russian) + ILIKE`), короткие транзакции без удержания сессий во время HTTP-вызовов и CRUD памяти с перевекторизацией (`update_memory`).
+- **Оркестрация и устойчивость:** двухшаговый JSON Intent Router по 5 доменам (`memory`, `tasks`, `reminders`, `web`, `python`) с `tool_choice="required"` на целевых действиях, 11 инструментов (поиск `Tavily`/`DuckDuckGo` + `trafilatura` с SSRF-фильтром, погода `Open-Meteo`, изолированный `python -I`) и sticky failover пула API-ключей с cooldown по `retry-after`.
+- **Мультимодальность и планировщик:** расшифровка голоса (`Whisper`), Vision до 3 изображений, разбор `.pdf`/`.docx`/`.pptx`/`.xlsx`/текста, буферизация пересланных пачек сообщений с inline-кнопками, поллер напоминаний (`delay_minutes`, `repeat_cron`) и утренний брифинг в `APScheduler`.
